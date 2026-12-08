@@ -5,7 +5,6 @@ try {
     $db = new Conexion();
     $pdo = $db->conectar();
 
-    // Buscar el archivo de respaldo en backend/ o en la raíz
     $rutas = [
         __DIR__ . '/backend/db_sistema_u4_respaldo.sql',
         __DIR__ . '/db_sistema_u4_respaldo.sql'
@@ -20,27 +19,37 @@ try {
     }
 
     if (!$archivoSql) {
-        die("Error: No se encontró db_sistema_u4_respaldo.sql ni en backend/ ni en la raíz.");
+        die("Error: No se encontró db_sistema_u4_respaldo.sql.");
     }
 
-    $contenido = file_get_contents($archivoSql);
-
-    // Quitar comandos CREATE DATABASE o USE que puedan chocar con defaultdb en Aiven
-    $contenido = preg_replace('/^\s*(CREATE DATABASE|USE)\b.*?;/mi', '', $contenido);
-
-    // Ejecutar las sentencias SQL del respaldo
-    $pdo->exec("SET FOREIGN_KEY_CHECKS=0;");
-    $sentencias = array_filter(array_map('trim', explode(";\n", str_replace("\r\n", "\n", $contenido))));
-
+    $lineas = file($archivoSql, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    $sqlAcumulado = '';
     $ejecutadas = 0;
-    foreach ($sentencias as $sql) {
-        if ($sql === '' || str_starts_with($sql, '--') || str_starts_with($sql, '/*')) {
+
+    $pdo->exec("SET FOREIGN_KEY_CHECKS=0");
+
+    foreach ($lineas as $linea) {
+        $limpia = trim($linea);
+        if ($limpia === '' || str_starts_with($limpia, '--') || str_starts_with($limpia, '/*') || str_starts_with($limpia, '*/')) {
             continue;
         }
-        $pdo->exec($sql);
-        $ejecutadas++;
+        if (preg_match('/^(CREATE DATABASE|USE)\b/i', $limpia)) {
+            continue;
+        }
+
+        $sqlAcumulado .= ' ' . $limpia;
+
+        if (str_ends_with($limpia, ';')) {
+            $consulta = trim(substr($sqlAcumulado, 0, -1));
+            $sqlAcumulado = '';
+            if ($consulta !== '') {
+                $pdo->exec($consulta);
+                $ejecutadas++;
+            }
+        }
     }
-    $pdo->exec("SET FOREIGN_KEY_CHECKS=1;");
+
+    $pdo->exec("SET FOREIGN_KEY_CHECKS=1");
 
     echo "<h2>¡Respaldo importado con éxito!</h2>";
     echo "<p>Archivo usado: " . basename($archivoSql) . "</p>";
