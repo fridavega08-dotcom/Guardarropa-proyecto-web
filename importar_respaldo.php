@@ -1,57 +1,92 @@
 <?php
-$host = getenv('DB_HOST') ?: 'closet-inteligente-db-fridavega08-4bb2.g.aivencloud.com';
-$port = getenv('DB_PORT') ?: '16960';
-$db   = getenv('DB_NAME') ?: 'defaultdb';
-$user = getenv('DB_USER') ?: 'avnadmin';
-$pass = getenv('DB_PASS') ?: '';
+require_once __DIR__ . '/backend/Conexion.php';
 
-$rutas = [
-    __DIR__ . '/backend/db_sistema_u4_respaldo.sql',
-    __DIR__ . '/db_sistema_u4_respaldo.sql',
-    __DIR__ . '/sql/db_sistema_u4_respaldo.sql'
-];
+try {
+    $db = new Conexion();
+    $pdo = $db->conectar();
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
 
-$archivoSql = null;
-foreach ($rutas as $r) {
-    if (file_exists($r)) {
-        $archivoSql = $r;
-        break;
+    $rutas = [
+        __DIR__ . '/backend/db_sistema_u4_respaldo.sql',
+        __DIR__ . '/db_sistema_u4_respaldo.sql',
+        __DIR__ . '/sql/db_sistema_u4_respaldo.sql'
+    ];
+
+    $archivoSql = null;
+    foreach ($rutas as $r) {
+        if (file_exists($r)) {
+            $archivoSql = $r;
+            break;
+        }
     }
-}
 
-if (!$archivoSql) {
-    die("<h2>Error:</h2><p>No se encontró db_sistema_u4_respaldo.sql.</p>");
-}
+    if (!$archivoSql) {
+        die("<h2>Error:</h2><p>No se encontró db_sistema_u4_respaldo.sql.</p>");
+    }
 
-// Quitar UTF-8 BOM si existe y quitar CREATE DATABASE / USE para no chocar con defaultdb
-$contenido = file_get_contents($archivoSql);
-$contenido = preg_replace('/^\xEF\xBB\xBF/', '', $contenido);
-$contenido = preg_replace('/^\s*(CREATE DATABASE|USE)\b.*?;/mi', '', $contenido);
+    $contenido = file_get_contents($archivoSql);
+    $contenido = preg_replace('/^\xEF\xBB\xBF/', '', $contenido);
+    $contenido = str_replace(["\r\n", "\r"], "\n", $contenido);
 
-$tempSql = sys_get_temp_dir() . '/importar_limpio.sql';
-file_put_contents($tempSql, $contenido);
+    $pdo->exec("SET FOREIGN_KEY_CHECKS=0");
 
-$cmd = sprintf(
-    'MYSQL_PWD=%s mysql --host=%s --port=%s --user=%s %s < %s 2>&1',
-    escapeshellarg($pass),
-    escapeshellarg($host),
-    escapeshellarg($port),
-    escapeshellarg($user),
-    escapeshellarg($db),
-    escapeshellarg($tempSql)
-);
+    $delimitador = ';';
+    $buffer = '';
+    $ejecutadas = 0;
 
-$salida = [];
-$codigo = 0;
-exec($cmd, $salida, $codigo);
+    foreach (explode("\n", $contenido) as $linea) {
+        $trim = trim($linea);
 
-@unlink($tempSql);
+        if ($trim === '' || str_starts_with($trim, '--') || str_starts_with($trim, '#')) {
+            continue;
+        }
 
-if ($codigo === 0) {
+        if (preg_match('/^DELIMITER\s+(.+)$/i', $trim, $coincidencia)) {
+            $delimitador = trim($coincidencia[1]);
+            continue;
+        }
+
+        if (preg_match('/^(CREATE\s+DATABASE|USE)\b/i', $trim)) {
+            continue;
+        }
+
+        $buffer .= $linea . "\n";
+
+        if (str_ends_with(rtrim($linea), $delimitador)) {
+            $sentencia = substr(rtrim($buffer), 0, -strlen($delimitador));
+            $sentencia = trim($sentencia);
+            $buffer = '';
+
+            if ($sentencia === '') {
+                continue;
+            }
+
+            try {
+                $pdo->exec($sentencia);
+                $ejecutadas++;
+            } catch (PDOException $eSql) {
+                echo "<p style='color:#b45309;'>Aviso: " . htmlspecialchars($eSql->getMessage()) . "</p>";
+            }
+        }
+    }
+
+    $resto = trim($buffer);
+    if ($resto !== '' && !preg_match('/^(CREATE\s+DATABASE|USE)\b/i', $resto)) {
+        try {
+            $pdo->exec($resto);
+            $ejecutadas++;
+        } catch (PDOException $eSql) {
+            echo "<p style='color:#b45309;'>Aviso final: " . htmlspecialchars($eSql->getMessage()) . "</p>";
+        }
+    }
+
+    $pdo->exec("SET FOREIGN_KEY_CHECKS=1");
+
     echo "<h2>¡Respaldo importado con éxito!</h2>";
     echo "<p>Archivo usado: " . htmlspecialchars(basename($archivoSql)) . "</p>";
+    echo "<p>Sentencias ejecutadas: {$ejecutadas}</p>";
     echo "<p><strong>IMPORTANTE:</strong> Borra este archivo (importar_respaldo.php) de tu GitHub ahora mismo.</p>";
-} else {
-    echo "<h2>Error al ejecutar mysql (código {$codigo}):</h2>";
-    echo "<pre>" . htmlspecialchars(implode("\n", $salida)) . "</pre>";
+} catch (Throwable $e) {
+    echo "<h2>Error al importar:</h2><pre>" . htmlspecialchars($e->getMessage()) . "</pre>";
 }
