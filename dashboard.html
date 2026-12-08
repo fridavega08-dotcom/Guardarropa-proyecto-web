@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dorado">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SmartWardrobe AI</title>
+    <!-- Estilos Modulares -->
+    <link rel="stylesheet" href="css/estilos.css?v=20261113_2">
+</head>
+<body class="dashboard-page">
+
+    <!-- Círculos decorativos ambientales simétricos -->
+    <div class="circulo-sup-der"></div>
+    <div class="circulo-inf-izq"></div>
+    <div class="circulo-med-izq"></div>
+    <div class="circulo-med-der"></div>
+    
+    <div class="app-layout">
+        <!-- Menú Lateral de Navegación (Sidebar) -->
+        <aside class="sidebar">
+            <h2 class="brand-logo">SmartWardrobe AI</h2>
+            
+            <h3>Menú Principal</h3>
+            <a href="index.html">🏠 Inicio</a>
+            <a href="dashboard.html" class="active">🧥 Mi Clóset</a>
+            <a href="crud_prendas.html">🗄️ Mi Inventario</a>
+            <a href="#outfits-section">✨ Probador Virtual</a>
+            <a href="#favoritos-section">💖 Mis Favoritos</a>
+            <a href="logout.php" style="color: #EF4444; font-weight: 700;">🚪 Cerrar Sesión</a>
+        </aside>
+
+        <!-- Contenido Central Dinámico -->
+        <main class="main-content">
+            <!-- Barra Superior (Header) -->
+            <header class="dashboard-header">
+                <!-- Buscador de prendas reactivo en tiempo real (Eventos input y keyup) -->
+                <input type="text" id="busquedaPrenda" class="search-input-box" 
+                       placeholder="🔍 Buscar prenda por nombre o categoría..." 
+                       aria-label="Buscar prenda en el clóset">
+
+                <!-- Controles de Usuario y Selector de Tema -->
+                <div class="header-user-controls">
+                    <select id="themeSelector" class="theme-selector" aria-label="Selector de Tema Visual">
+                        <option value="dorado">✨ Modo Dorado</option>
+                        <option value="rosa">🌸 Modo Rosa</option>
+                    </select>
+                    
+                    <button id="profileBtn" class="profile-pill" aria-label="Ver perfil de usuario">
+                        👤 <span id="userNameSpan">Mi Cuenta</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Cuadrícula Principal del Dashboard (Grid Responsive) -->
+            <div class="dashboard-grid">
+                
+                <!-- Columna Izquierda: Clóset Interactivo y Probador Virtual -->
+                <section>
+                    
+                    <!-- Tarjeta 1: Clima & Compromisos en Tiempo Real (Día y Noche) -->
+                    <div class="card-box" id="bloque-contexto-dia">
+                        <h4>
+                            <span id="headerTituloContexto"><span id="iconoHeaderContexto">🌤️</span> Contexto Actual (Meteorología & Compromisos)</span>
+                            <button type="button" id="btnActualizarClima" class="btn-secondary" style="font-size: 11px; padding: 4px 10px;" title="Actualizar clima">🔄 Actualizar Clima</button>
+                        </h4>
+                        
+                        <!-- Clima en Vivo -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span id="climaDashIcono" style="font-size: 28px;">🌤️</span>
+                                <div>
+                                    <div style="font-size: 20px; font-weight: 800; color: var(--texto-secundario);" id="climaDashTemp">--°C</div>
+                                    <div style="font-size: 12px; color: var(--texto-cuerpo);" id="climaDashCondicion">Detectando clima local...</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                                <span id="climaDashUbicacion" class="badge-tag" style="font-size: 11px;">📍 Detectando ubicación...</span>
+                                <span id="climaDashHora" class="badge-tag" style="font-size: 10px; opacity: 0.9;" title="Hora local en tu ubicación">🕒 Calculando hora local...</span>
+                            </div>
+                        </div>
+
+                        <!-- Selector Dual: Compromiso y Hora del Evento (Requisito 5) -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <!-- Selector de Compromiso -->
+                            <div style="background: rgba(255, 255, 255, 0.45); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde-glass);">
+                                <label for="selectCompromiso" style="font-size: 12px; font-weight: 700; color: var(--texto-secundario); display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+                                    📅 Ocasión / Compromiso:
+                                </label>
+                                <select id="selectCompromiso" class="search-input-box" style="width: 100%; font-size: 13px; padding: 7px 10px;">
+                                    <option value="oficina">💼 Oficina / Trabajo</option>
+                                    <option value="clases">📚 Clases / Universidad</option>
+                                    <option value="amigas" id="optCompromisoAmigas">☕ Comida con Amigas / Casual</option>
+                                    <option value="gimnasio">🏋️‍♀️ Entrenamiento / Gimnasio</option>
+                                    <option value="cena">🍸 Cena Elegante / Noche</option>
+                                    <option value="descanso">🛋️ Día de Descanso / En Casa</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="climaDashConsejo" style="font-size: 13px; line-height: 1.5; color: var(--texto-cuerpo);">
+                            Calculando recomendaciones de prendas inteligentes según el clima y tus compromisos...
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 2: Gestor de Mi Clóset (Manipulación del DOM en Tiempo Real) -->
+                    <div class="card-box" id="closet-section">
+                        <h4>
+                            <span>🧥 Mi Inventario de Prendas & Accesorios</span>
+                            <span id="contadorPrendas" class="badge-tag">0 prendas</span>
+                        </h4>
+
+                        <!-- Tarjeta de Fórmula para Registro Inteligente de Prendas y Accesorios -->
+                        <div class="formula-guia-card" id="cardFormulaGuia">
+                            <div class="formula-header">
+                                <span class="formula-icon">📐</span>
+                                <strong>Fórmula para agregar prendas y accesorios fácilmente:</strong>
+                            </div>
+                            <div class="formula-display">
+                                <span class="formula-pill pill-tipo">[Tipo de Prenda o Accesorio]</span>
+                                <span class="formula-plus">+</span>
+                                <span class="formula-pill pill-corte">[Corte, Detalle o Estilo]</span>
+                                <span class="formula-plus">+</span>
+                                <span class="formula-pill pill-color">[Color o Material]</span>
+                            </div>
+                        </div>
+
+                        <!-- Formulario Interactivo para Agregar Elementos a la Lista (DOM) -->
+                        <div class="closet-creator-bar">
+                            <input type="text" id="inputPrenda" placeholder="Fórmula: [Tipo de Prenda o Accesorio] + [Corte o Estilo] + [Color o Material]" maxlength="60">
+                            <select id="selectCategoria" aria-label="Categoría de la prenda">
+                                <option value="Superior">👕 Superior</option>
+                                <option value="Inferior">👖 Inferior</option>
+                                <option value="Calzado">👟 Calzado</option>
+                                <option value="Abrigo">🧥 Abrigo</option>
+                                <option value="Accesorio">💍 Accesorio / Joyería</option>
+                            </select>
+                            <button type="button" id="btnAgregarPrenda" class="btn-agregar">➕ Agregar</button>
+                        </div>
+                        <div id="errorPrendaMsg" class="error-msg oculto" style="margin: -6px 0 10px 0; font-size: 13px; font-weight: 600; color: #DC2626; padding: 6px 12px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 8px;"></div>
+
+                        <!-- Toggle para Ocultar/Mostrar Sección de Filtros y Vaciar Clóset -->
+                        <div style="display: flex; justify-content: flex-end; margin-bottom: 12px; gap: 8px;">
+                            <button type="button" id="btnVaciarCloset" class="btn-secondary" style="font-size: 12px; color: #DC2626;" title="Borrar todo para agregar tus prendas desde cero">🗑️ Vaciar Clóset</button>
+                            <button type="button" id="btnToggleFiltros" class="btn-secondary">⚙️ Ocultar Filtros</button>
+                        </div>
+
+                        <!-- Panel de Filtros por Categoría -->
+                        <div id="panelFiltros" class="filter-tabs">
+                            <button type="button" class="btn-filtro active" data-filtro="todos">Todos</button>
+                            <button type="button" class="btn-filtro" data-filtro="superior">👕 Superior</button>
+                            <button type="button" class="btn-filtro" data-filtro="inferior">👖 Inferior</button>
+                            <button type="button" class="btn-filtro" data-filtro="calzado">👟 Calzado</button>
+                            <button type="button" class="btn-filtro" data-filtro="abrigo">🧥 Abrigo</button>
+                            <button type="button" class="btn-filtro" data-filtro="accesorio">🧢 Accesorio</button>
+                        </div>
+
+                        <!-- Lista Dinámica de Prendas en el DOM -->
+                        <ul id="listaPrendas" class="lista-prendas">
+                            <!-- Los elementos se cargan dinámicamente desde localStorage -->
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta 3: PROBADOR VIRTUAL INTELIGENTE (FOTO BASE DEL USUARIO + PRENDAS REALES) -->
+                    <div class="card-box" id="outfits-section">
+                        <h4>
+                            <span id="outfitTituloHeader">💡 Probador Virtual (Tu Foto Base + Tus Prendas)</span>
+                            <span id="badgeOutfitGenerado" class="badge-tag">✨ Adaptado a ti</span>
+                        </h4>
+
+                        <!-- Selector de 3 Modos de Outfit: Para Ahora vs Planificar para más al rato vs Manual (Requerimiento de Frida) -->
+                        <div class="selector-modo-outfit" style="display: flex; gap: 8px; margin-bottom: 16px; background: rgba(0, 0, 0, 0.04); padding: 5px; border-radius: 12px; border: 1px solid var(--borde-glass); flex-wrap: wrap;">
+                            <button type="button" id="tabModoAhora" class="btn-tab-outfit active" style="flex: 1; min-width: 170px; padding: 10px 14px; font-size: 13px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: all 0.25s ease;">
+                                ⚡ 1. Para AHORA (En este momento)
+                            </button>
+                            <button type="button" id="tabModoPlanificar" class="btn-tab-outfit" style="flex: 1; min-width: 170px; padding: 10px 14px; font-size: 13px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: all 0.25s ease;">
+                                🕒 2. Planificar (Para más al rato / Hora)
+                            </button>
+                            <button type="button" id="tabModoManual" class="btn-tab-outfit" style="flex: 1; min-width: 170px; padding: 10px 14px; font-size: 13px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: all 0.25s ease;">
+                                🎨 3. Armar Manualmente (Mis prendas)
+                            </button>
+                        </div>
+                        
+                        <div class="outfit-grid">
+                            
+                            <!-- Columna del Espejo / Probador Virtual -->
+                            <div>
+                                <div class="probador-virtual-container" id="photoBoxOutfit">
+                                    <!-- Avatar Base Ilustrado según el género del usuario (Hombre o Mujer) -->
+                                    <div class="probador-avatar-wrapper" id="contenedorAvatarBase">
+                                        <div class="avatar-stage-box" id="avatarStageBox">
+                                            <img id="imgAvatarBase" class="probador-avatar-img" src="assets/images/avatar-mujer.png" alt="Avatar Base Femenino (Top y Licra)">
+                                            <svg id="svgPrendasAvatar" class="avatar-clothes-svg" viewBox="0 0 156 322" preserveAspectRatio="none" aria-label="Prendas superpuestas en el avatar"></svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Imagen Base del Usuario (Visible solo si subió o tomó foto real) -->
+                                    <img id="imgOutfitUser" class="probador-img-base oculto" alt="Foto Base Real del Usuario">
+
+                                    <!-- Capas Holográficas Superpuestas de las Prendas del Usuario -->
+                                    <div class="garment-overlay-hud" id="hudCapasPrendas">
+                                        <div class="hud-badge-header" id="hudBadgeClimaEvento">
+                                            🌤️ 18°C • 💼 Oficina
+                                        </div>
+
+                                        <!-- Pin Flotante: Prenda Superior en Torso (Columna Izquierda Superior) -->
+                                        <div class="garment-pin garment-pin-top oculto" id="pinPrendaSuperior">
+                                            <span>👕</span> <span id="pinTextSuperior">Top / Prenda Superior</span>
+                                        </div>
+
+                                        <!-- Pin Flotante: Abrigo / Capa (Columna Derecha Superior) -->
+                                        <div class="garment-pin garment-pin-extra oculto" id="pinPrendaAbrigo">
+                                            <span>🧥</span> <span id="pinTextAbrigo">Abrigo / Capa</span>
+                                        </div>
+
+                                        <!-- Pin Flotante: Joyería / Accesorio Clave (Columna Derecha Media) -->
+                                        <div class="garment-pin garment-pin-accessory oculto" id="pinPrendaAccesorio">
+                                            <span>💍</span> <span id="pinTextAccesorio">Joyería & Accesorio</span>
+                                        </div>
+
+                                        <!-- Pin Flotante: Prenda Inferior en Piernas (Columna Izquierda Media) -->
+                                        <div class="garment-pin garment-pin-bottom oculto" id="pinPrendaInferior">
+                                            <span>👖</span> <span id="pinTextInferior">Pantalón / Prenda Inferior</span>
+                                        </div>
+
+                                        <!-- Pin Flotante: Calzado en Pies (Columna Derecha Inferior) -->
+                                        <div class="garment-pin garment-pin-shoes oculto" id="pinPrendaCalzado">
+                                            <span>👟</span> <span id="pinTextCalzado">Calzado Sugerido</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Insignia de Estado Guía Externa (Sin tapar prendas ni pies) -->
+                                <div style="text-align: center; margin-top: 10px; margin-bottom: 4px;">
+                                    <div class="silueta-guia-badge" id="badgeSiluetaGuia">
+                                        👤 Avatar Base Femenino (Top y Licra) • Sube o tómate tu foto de cuerpo entero
+                                    </div>
+                                </div>
+
+                                <!-- Barra de Herramientas para la Foto Base del Usuario -->
+                                <div class="probador-foto-toolbar">
+                                    <button type="button" id="btnAbrirCamaraBase" class="btn-secondary" style="font-size: 12px; padding: 6px 12px;">
+                                        📸 Tomarme Foto (Cámara)
+                                    </button>
+                                    <button type="button" id="btnSubirFotoBase" class="btn-secondary" style="font-size: 12px; padding: 6px 12px;">
+                                        📁 Subir mi Foto (Top/Licra)
+                                    </button>
+                                    <button type="button" id="btnRestaurarFotoBase" class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" title="Restaurar avatar base inicial">
+                                        🔄 Avatar Base
+                                    </button>
+                                    <button type="button" id="btnAlternarGenero" class="btn-secondary" style="font-size: 12px; padding: 6px 10px;" title="Alternar entre género Femenino y Masculino para probar ambos">
+                                        👗/👔 Cambiar Género
+                                    </button>
+                                    <input type="file" id="inputFotoBaseArchivo" class="oculto" accept="image/*">
+                                </div>
+                                <p style="font-size: 11px; color: #64748B; text-align: center; margin-top: 6px;">
+                                    💡 <em>Toma tu foto de perfil de cuerpo entero con <strong>top y licra (mujer)</strong> y con <strong>short (hombre)</strong> para sustituir el avatar por tu foto real.</em>
+                                </p>
+                            </div>
+
+                            <!-- Columna de Información del Outfit Combinado -->
+                            <div>
+                                <!-- PANEL A: MODO PROPUESTA INTELIGENTE / AUTOMÁTICA -->
+                                <div id="panelOutfitAuto">
+                                    <h5 style="margin-bottom: 6px; font-size: 14px; color: var(--texto-secundario);" id="outfitTituloLook">
+                                        Propuesta del Día:
+                                    </h5>
+                                    <p id="outfitJustificacion" style="font-size: 12px; color: var(--texto-cuerpo); margin-bottom: 12px; line-height: 1.4;">
+                                        Combinación personalizada según tu clima y compromiso actual.
+                                    </p>
+
+                                    <ul id="listaOutfitActual" style="list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 8px; color: var(--texto-cuerpo);">
+                                        <li>Cargando propuesta basada en tus prendas...</li>
+                                    </ul>
+
+                                    <!-- Botones de Acción Interactivos (Me gusta, Otra Propuesta y Generar 3 Nuevas) -->
+                                    <div class="outfit-actions" style="flex-wrap: wrap; margin-top: 18px; gap: 8px;">
+                                        <button type="button" id="btnLikeOutfit" class="btn-action btn-like">
+                                            ❤️ Me gusta
+                                        </button>
+                                        <button type="button" id="btnNextOutfit" class="btn-action btn-next" title="Ver la siguiente propuesta dentro del lote actual">
+                                            ➡️ Ver propuesta <span id="numPropuestaActual">(1/3)</span>
+                                        </button>
+                                        <button type="button" id="btnRegenerarOutfits" class="btn-action btn-regenerate" title="Generar 3 combinaciones completamente nuevas">
+                                            🔄 Generar 3 opciones nuevas
+                                        </button>
+                                    </div>
+                                    <p id="tipLoteOutfits" style="font-size: 11px; color: var(--texto-cuerpo); margin-top: 10px; line-height: 1.4;">
+                                        💡 <em>Mostrando <strong id="lblLoteActual">Opción 1 de 3 (Colección #1)</strong>. Si ninguna te convence, pulsa <strong>"🔄 Generar 3 opciones nuevas"</strong>.</em>
+                                    </p>
+                                </div>
+
+                                <!-- PANEL 2: PLANIFICAR OUTFIT (PARA MÁS AL RATO / HORA PROGRAMADA) -->
+                                <div id="panelOutfitPlanificar" class="oculto">
+                                    <div style="background: rgba(255, 255, 255, 0.5); border: 1px solid var(--borde-glass); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;">
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                            <div>
+                                                <label for="planSelectCompromiso" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: block; margin-bottom: 4px;">
+                                                    📅 Compromiso más al rato:
+                                                </label>
+                                                <select id="planSelectCompromiso" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 6px 8px;">
+                                                    <option value="cena" selected>🍸 Cena Elegante / Noche</option>
+                                                    <option value="amigas">☕ Salida / Amigos</option>
+                                                    <option value="oficina">💼 Trabajo / Oficina</option>
+                                                    <option value="clases">📚 Clases / Universidad</option>
+                                                    <option value="gimnasio">🏋️‍♀️ Entrenamiento / Gimnasio</option>
+                                                    <option value="descanso">🛋️ Día de Descanso / En Casa</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label for="planInputHora" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                                    <span>🕒 Hora del Evento:</span>
+                                                    <span id="planBadgeMomentoDia" class="badge-tag" style="font-size: 10px; padding: 1px 6px;">🌙 Noche</span>
+                                                </label>
+                                                <div style="display: flex; gap: 4px;">
+                                                    <input type="time" id="planInputHora" class="search-input-box" value="21:00" style="flex: 1; font-size: 12.5px; padding: 6px 8px;">
+                                                    <select id="planPresetHora" class="search-input-box" style="font-size: 11.5px; padding: 6px 4px; max-width: 95px;" title="Atajos rápidos">
+                                                        <option value="08:00">🌅 08:00</option>
+                                                        <option value="14:00">☀️ 14:00</option>
+                                                        <option value="18:30">🌆 18:30</option>
+                                                        <option value="21:00" selected>🌙 21:00</option>
+                                                        <option value="02:00">🌌 02:00</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="planAvisoClima" style="font-size: 11.5px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                                            <span>🌙 Clima Previsto a las 21:00: ~15°C (Noche fresca). Se recomiendan capas exteriores elegantes.</span>
+                                        </div>
+                                    </div>
+
+                                    <h5 style="margin-bottom: 6px; font-size: 14px; color: var(--texto-secundario);" id="planTituloLook">
+                                        Propuesta Programada:
+                                    </h5>
+                                    <p id="planJustificacion" style="font-size: 12px; color: var(--texto-cuerpo); margin-bottom: 12px; line-height: 1.4;">
+                                        Combinación personalizada proyectada según la hora de tu compromiso.
+                                    </p>
+
+                                    <ul id="planListaOutfit" style="list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 8px; color: var(--texto-cuerpo);">
+                                        <li>Cargando propuesta para más al rato...</li>
+                                    </ul>
+
+                                    <div class="outfit-actions" style="flex-wrap: wrap; margin-top: 18px; gap: 8px;">
+                                        <button type="button" id="btnLikeOutfitPlan" class="btn-action btn-like">
+                                            ❤️ Me gusta (Guardar)
+                                        </button>
+                                        <button type="button" id="btnNextOutfitPlan" class="btn-action btn-next" title="Ver la siguiente propuesta dentro del lote planificado">
+                                            ➡️ Ver propuesta <span id="numPropuestaActualPlan">(1/3)</span>
+                                        </button>
+                                        <button type="button" id="btnRegenerarOutfitsPlan" class="btn-action btn-regenerate" title="Generar 3 combinaciones completamente nuevas para esta hora">
+                                            🔄 Generar 3 opciones nuevas
+                                        </button>
+                                    </div>
+                                    <p style="font-size: 11px; color: var(--texto-cuerpo); margin-top: 10px; line-height: 1.4;">
+                                        💡 <em>Outfits generados automáticamente adaptados al clima y ocasión previstos para esa hora.</em>
+                                    </p>
+                                </div>
+
+                                <!-- PANEL B: MODO MANUAL (ARMAR OUTFIT ESCOGIENDO PRENDAS - REQUISITO 1) -->
+                                <div id="panelOutfitManual" class="oculto">
+                                    <h5 style="margin-bottom: 6px; font-size: 14px; color: var(--texto-secundario);">
+                                        🎨 Escoge las prendas de tu clóset para vestir a tu avatar:
+                                    </h5>
+                                    <p style="font-size: 12px; color: var(--texto-cuerpo); margin-bottom: 12px;">
+                                        Selecciona cada prenda de tu guardarropa y mira cómo se viste tu avatar en tiempo real:
+                                    </p>
+
+                                    <div style="display: flex; flex-direction: column; gap: 10px; background: rgba(255, 255, 255, 0.45); border: 1px solid var(--borde-glass); border-radius: 12px; padding: 12px 14px;">
+                                        <div>
+                                            <label for="manualSelectSuperior" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; margin-bottom: 3px;">
+                                                <span>👕 Prenda Superior / Vestido:</span>
+                                                <span id="manualPrecioSuperior" style="color: #047857; font-weight: 800;">$0.00</span>
+                                            </label>
+                                            <select id="manualSelectSuperior" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 7px 10px;"></select>
+                                        </div>
+
+                                        <div id="filaManualInferior">
+                                            <label for="manualSelectInferior" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; margin-bottom: 3px;">
+                                                <span>👖 Prenda Inferior (Pantalón / Falda / Short):</span>
+                                                <span id="manualPrecioInferior" style="color: #047857; font-weight: 800;">$0.00</span>
+                                            </label>
+                                            <select id="manualSelectInferior" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 7px 10px;"></select>
+                                        </div>
+
+                                        <div>
+                                            <label for="manualSelectCalzado" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; margin-bottom: 3px;">
+                                                <span>👟 Calzado / Zapatos:</span>
+                                                <span id="manualPrecioCalzado" style="color: #047857; font-weight: 800;">$0.00</span>
+                                            </label>
+                                            <select id="manualSelectCalzado" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 7px 10px;"></select>
+                                        </div>
+
+                                        <div>
+                                            <label for="manualSelectAbrigo" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; margin-bottom: 3px;">
+                                                <span>🧥 Abrigo / Capa (Opcional):</span>
+                                                <span id="manualPrecioAbrigo" style="color: #047857; font-weight: 800;">$0.00</span>
+                                            </label>
+                                            <select id="manualSelectAbrigo" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 7px 10px;"></select>
+                                        </div>
+
+                                        <div>
+                                            <label for="manualSelectAccesorio" style="font-size: 11.5px; font-weight: 700; color: var(--texto-secundario); display: flex; justify-content: space-between; margin-bottom: 3px;">
+                                                <span>💍 Joyería / Accesorio (Opcional):</span>
+                                                <span id="manualPrecioAccesorio" style="color: #047857; font-weight: 800;">$0.00</span>
+                                            </label>
+                                            <select id="manualSelectAccesorio" class="search-input-box" style="width: 100%; font-size: 12.5px; padding: 7px 10px;"></select>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" id="btnGuardarOutfitManual" class="btn-action btn-like" style="width: 100%; margin-top: 12px; padding: 10px 14px; justify-content: center; font-size: 13px;">
+                                        ❤️ Guardar este Outfit Creado en Mis Favoritos
+                                    </button>
+                                </div>
+
+                                <!-- CAJA DE COSTO TOTAL DEL OUTFIT DE HOY (REQUISITO 2) -->
+                                <div class="caja-costo-total-outfit" id="boxCostoTotalOutfit" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(16, 185, 129, 0.08)); border: 1.5px solid rgba(212, 175, 55, 0.45); border-radius: 12px; padding: 12px 16px; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                                    <div>
+                                        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--texto-secundario); letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;">
+                                            <span>💰 Costo Total del Outfit de Hoy</span>
+                                            <span class="badge-tag" style="font-size: 10px; padding: 1px 6px;">Valor Acumulado</span>
+                                        </div>
+                                        <div style="font-size: 24px; font-weight: 800; color: #047857; margin-top: 2px;" id="lblPrecioTotalOutfit">
+                                            $0.00 MXN
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 11.5px; color: var(--texto-cuerpo); text-align: right;" id="lblDesglosePrendasCosto">
+                                        Calculando sumatoria de prendas del outfit...
+                                    </div>
+                                </div>
+
+                                <div id="toastProbador" class="toast-probador oculto" role="status" aria-live="polite"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sección de Outfits Favoritos Agregados al DOM en Tiempo Real -->
+                        <div id="favoritos-section" style="margin-top: 22px; border-top: 1px dashed var(--borde-glass); padding-top: 15px;">
+                            <h5 style="font-size: 13px; color: var(--texto-secundario); margin-bottom: 10px;">
+                                💖 Mis Outfits Guardados en Favoritos:
+                            </h5>
+                            <ul id="listaFavoritos" class="lista-favoritos">
+                                <li class="empty-state">Aún no has guardado outfits. ¡Presiona "❤️ Me gusta" en la propuesta superior!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Columna Derecha: Tarjetas Interactivas y Asistente -->
+                <aside>
+                    <!-- Tarjeta: Recomendación de Estilo Inteligente (Actualizada por Clima y Compromiso) -->
+                    <div class="card-box" id="bloque-recomendacion-estilo">
+                        <h4>🤖 Recomendación de Estilo</h4>
+                        <div id="recomendacionEstiloTexto" style="font-size: 13px; line-height: 1.6; color: var(--texto-cuerpo); margin-bottom: 12px;">
+                            Analizando el clima de hoy, tus compromisos y las prendas en tu guardarropa...
+                        </div>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <span class="badge-tag" id="tagEstiloClima">🌤️ 18°C Fresco</span>
+                            <span class="badge-tag" id="tagEstiloCompromiso">💼 Oficina</span>
+                        </div>
+                    </div>
+
+                    <!-- Alerta de Hábitos (Se puede descartar dinámicamente en el DOM) -->
+                    <div class="card-box alert-box">
+                        <div class="alert-header">
+                            <h4 style="color: var(--texto-secundario); margin-bottom: 0;">⚠️ Hábitos & Alertas</h4>
+                            <button type="button" class="btn-cerrar-alerta" title="Descartar alerta">✕</button>
+                        </div>
+                        <p style="font-size: 13px; margin: 10px 0 6px 0;">
+                            <strong>Detección de uso:</strong> 4 prendas no se han usado en más de 60 días.
+                        </p>
+                        <p style="font-size: 12px; color: #64748B;">
+                            ¿Te gustaría crear una combinación especial con ellas para tu próximo evento?
+                        </p>
+                    </div>
+
+                    <!-- Soporte Técnico Interactivo -->
+                    <div class="card-box">
+                        <h4>🎧 Soporte & Asistencia</h4>
+                        <p style="font-size: 13px; margin-bottom: 12px;">
+                            ¿Tienes dudas, sugerencias o requieres soporte sobre el probador virtual?
+                        </p>
+                        <button type="button" id="btnContactarAsesor" class="btn-secondary" style="width: 100%;">
+                            💬 Contactar Asesor
+                        </button>
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Tomar Foto con Cámara Web (Cuerpo Entero: Top/Licra o Short) -->
+    <div id="modalCamara" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modalCamaraTitulo">
+        <div class="modal-contenido form-card" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 id="modalCamaraTitulo" style="color: var(--texto-secundario); font-size: 17px; font-weight: 800;">
+                    📸 Captura tu Foto Base (Top y Licra / Short)
+                </h3>
+                <button type="button" id="btnCerrarModalCamara" class="btn-cerrar-alerta" aria-label="Cerrar cámara">✕</button>
+            </div>
+            
+            <p style="font-size: 12px; color: var(--texto-cuerpo); margin-bottom: 12px;">
+                Colócate de pie frente a la cámara mostrando tu silueta de cuerpo entero con tu top y licra (mujer) y con short (hombre) para calibrar el probador virtual.
+            </p>
+
+            <div class="camera-preview-box">
+                <video id="videoCamaraEnVivo" autoplay playsinline></video>
+                <div class="camera-silhouette-guide">
+                    <span style="color: #FFFFFF; font-size: 12px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 20px;">
+                        🧍 Alinea tu silueta aquí
+                    </span>
+                </div>
+            </div>
+
+            <canvas id="canvasCapturaFoto" class="oculto"></canvas>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btnDispararCamara" class="btn-submit" style="padding: 10px 16px;">
+                    📸 Tomar Foto Ahora
+                </button>
+                <button type="button" id="btnCancelarCamara" class="btn-secondary" style="padding: 10px 16px;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Interactivo de Soporte & Asistencia (Ventana en tiempo real) -->
+    <div id="modalSoporte" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modalSoporteTitulo">
+        <div class="modal-contenido form-card">
+            <div class="modal-header">
+                <h3 id="modalSoporteTitulo" style="color: var(--texto-secundario); font-size: 17px; font-weight: 800;">
+                    🎧 Asistencia SmartWardrobe AI
+                </h3>
+                <button type="button" id="btnCerrarModalSoporte" class="btn-cerrar-alerta" aria-label="Cerrar soporte">✕</button>
+            </div>
+
+            <div class="soporte-status-bar">
+                <span class="status-dot"></span>
+                <span>Asesora en línea: <strong>Sofía (Estilista & Soporte Técnico)</strong></span>
+            </div>
+
+            <!-- Historial de Chat Interactivo -->
+            <div id="soporteChatContainer" class="soporte-chat-container">
+                <div class="chat-msg chat-msg-bot">
+                    <p>👋 ¡Hola! Soy tu asesora de SmartWardrobe AI. ¿En qué podemos apoyarte hoy con tu clóset, probador virtual o combinaciones?</p>
+                    <span class="chat-time">En vivo</span>
+                </div>
+            </div>
+
+            <!-- Formulario de Mensaje -->
+            <form id="formSoporteChat" class="soporte-input-box">
+                <select id="soporteCategoria" class="search-input-box" style="width: 100%; font-size: 12px; padding: 7px 10px;">
+                    <option value="libre">💬 Consulta libre (Pregúntame lo que quieras)</option>
+                    <option value="estilo">👗 Consejo sobre combinación de outfits</option>
+                    <option value="probador">📸 Ayuda con mi foto base (top y licra / short)</option>
+                    <option value="closet">🧥 Ayuda para organizar o agregar prendas</option>
+                    <option value="tecnico">⚙️ Reportar un problema técnico</option>
+                    <option value="cuenta">👤 Duda con mi cuenta y seguridad</option>
+                </select>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="inputSoporteMensaje" placeholder="Cuéntame qué necesitas (ej. cita por la tarde, colores, dudas...)" maxlength="300" autocomplete="off" required>
+                    <button type="submit" id="btnEnviarSoporte" class="btn-agregar" style="padding: 10px 16px;">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts Externos Modulares enlazados antes del cierre del body -->
+    <script src="js/tema.js"></script>
+    <script src="js/validaciones.js?v=20261207_aislamiento"></script>
+    <script src="js/clima.js"></script>
+    <script src="js/interactivo.js?v=20261207_real_only"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

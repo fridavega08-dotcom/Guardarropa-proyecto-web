@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWardrobe AI - Inicio</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="form-card" style="text-align: center;">
+            <h1>SmartWardrobe AI</h1>
+            <p class="subtitle">Tu asistente inteligente de guardarropa y outfits</p>
+            
+            <p style="font-size: 14px; color: #4A5568; margin-bottom: 25px; line-height: 1.5;">
+                Organiza tu ropa, recibe sugerencias basadas en el clima y optimiza tu estilo diario de manera inteligente y neutral.
+            </p>
+
+            <a href="registro.html" class="btn-submit" style="display: block; text-decoration: none; text-align: center; box-sizing: border-box;">
+                Registrarse en la plataforma
+            </a>
+        </div>
+    </div>
+</body>
+</html>

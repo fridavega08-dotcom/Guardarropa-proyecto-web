@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 50%, #FF9a9e 100%);
+    color: #2B2D42;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+}
+
+.form-card {
+    background: #FFFFFF;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(252, 182, 159, 0.3);
+    border: 2px solid #FFFFFF;
+}
+
+.form-card h1 {
+    font-size: 28px;
+    color: #FF416C;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #64748B;
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 500;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1E293B;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group input[type="date"] {
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #F8FAFC;
+}
+
+.form-group input:focus {
+    border-color: #FF416C;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(255, 65, 108, 0.15);
+}
+
+/* Validación instantánea al escribir de manera correcta */
+.form-group input:valid {
+    border-color: #10B981 !important;
+    background-color: #F0FDF4 !important;
+}
+
+/* El error solo aparece si hay texto incorrecto */
+.form-group input:user-invalid,
+.form-group input:invalid:not(:placeholder-shown) {
+    border-color: #EF4444 !important;
+    background-color: #FEF2F2 !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3) !important;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: 500;
+    font-size: 13px;
+    color: #475569;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #FF4B2B 0%, #FF416C 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 65, 108, 0.6);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #64748B;
+}
+
+.login-link a {
+    color: #FF416C;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}

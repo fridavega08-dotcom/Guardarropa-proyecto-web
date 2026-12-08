@@ -1,0 +1,1853 @@
+/* ==========================================================================
+   SMARTWARDROBE AI - HOJA DE ESTILOS PRINCIPAL
+   Arquitectura Modular: Variables, Temas, UI/UX, Flexbox & Grid Responsive
+   ========================================================================== */
+
+/* ==========================================
+   1. RESET Y CONFIGURACIÓN BASE
+   ========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================
+   2. VARIABLES DE TEMAS (LIQUID GLASS DINÁMICO)
+   ========================================== */
+
+/* Tema 1: Dorado (Champagne traslúcido y elegante con bordes dorados) */
+:root,
+[data-theme="dorado"] {
+    --bg-gradient: radial-gradient(circle at 20% 20%, #FFFDF7 0%, #F5E8CE 50%, #EAD5AE 100%);
+    --bg-glass: rgba(255, 252, 243, 0.72);
+    --bg-glass-nav: rgba(255, 250, 238, 0.85);
+    --texto-principal: #2B2118;
+    --texto-secundario: #C29631;
+    --texto-cuerpo: #4A3E31;
+    --color-primario: linear-gradient(135deg, #E5C158 0%, #C99E32 100%);
+    --color-hover: #B89327;
+    --borde-glass: rgba(212, 175, 55, 0.55);
+    --glass-shadow: 0 20px 45px rgba(184, 134, 11, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    --color-exito: #10B981;
+    --color-error: #EF4444;
+    --badge-bg: rgba(212, 175, 55, 0.15);
+    --item-hover: rgba(212, 175, 55, 0.10);
+}
+
+/* Tema 2: Rosa (Rose Gold Pastel suave y armónico) */
+[data-theme="rosa"] {
+    --bg-gradient: radial-gradient(circle at 20% 20%, #FFF5F8 0%, #F8D3E1 50%, #F0B8CE 100%);
+    --bg-glass: rgba(255, 245, 248, 0.72);
+    --bg-glass-nav: rgba(253, 238, 244, 0.85);
+    --texto-principal: #331A24;
+    --texto-secundario: #D8527C;
+    --texto-cuerpo: #5C3847;
+    --color-primario: linear-gradient(135deg, #F48FB1 0%, #E91E63 100%);
+    --color-hover: #D81B60;
+    --borde-glass: rgba(244, 143, 177, 0.55);
+    --glass-shadow: 0 20px 45px rgba(233, 30, 99, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    --color-exito: #10B981;
+    --color-error: #EF4444;
+    --badge-bg: rgba(233, 30, 99, 0.12);
+    --item-hover: rgba(244, 143, 177, 0.12);
+}
+
+/* ==========================================
+   3. ESTRUCTURA GLOBAL Y FONDO
+   ========================================== */
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--texto-principal);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.home-container {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 30px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   4. CÍRCULOS DECORATIVOS AMBIENTALES
+   ========================================== */
+.circulo-sup-der {
+    position: fixed;
+    top: 6%;
+    right: 5%;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 70%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.circulo-inf-izq {
+    position: fixed;
+    bottom: 8%;
+    left: 6%;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 70%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.circulo-med-izq {
+    position: fixed;
+    top: 45%;
+    left: 3%;
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 70%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.circulo-med-der {
+    position: fixed;
+    top: 55%;
+    right: 4%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 70%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ==========================================
+   5. COMPONENTES UI: NAVBAR, HEADER Y SELECTOR
+   ========================================== */
+.navbar,
+.header {
+    background: var(--bg-glass-nav);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--borde-glass);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 35px;
+    margin-bottom: 28px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.navbar h2,
+.header h2,
+.brand-logo {
+    color: var(--texto-secundario);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--texto-principal);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.theme-selector {
+    background: var(--bg-glass);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-glass);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+}
+
+.theme-selector:focus {
+    border-color: var(--texto-secundario);
+}
+
+/* ==========================================
+   6. TARJETAS LIQUID GLASS Y ANIMACIONES
+   ========================================== */
+.form-card,
+.feature-card,
+.card-box,
+.hero-image-side {
+    background: var(--bg-glass);
+    backdrop-filter: blur(30px) saturate(190%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--borde-glass);
+    color: var(--texto-principal);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.form-card {
+    max-width: 460px;
+    width: 100%;
+}
+
+.feature-card:hover,
+.form-card:hover,
+.card-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h1,
+.section-poder h2 {
+    font-size: 26px;
+    color: var(--texto-secundario);
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--texto-cuerpo);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+@keyframes flotarSuave {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating-animation {
+    animation: flotarSuave 4s ease-in-out infinite;
+}
+
+/* ==========================================
+   7. SECCIÓN HERO DUAL (3 COLUMNAS - FLEX & GRID)
+   ========================================== */
+.hero-section-dual {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+    margin: 25px auto 40px auto;
+}
+
+.hero-image-side {
+    flex: 1;
+    max-width: 320px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image-side img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 420px;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    /* Asegura visualización completa de pies a cabeza sin recortar en ningún dispositivo */
+    display: block;
+    border-radius: 18px;
+    margin: 0 auto;
+}
+
+.hero-content-center {
+    flex: 1.4;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-subtitle-tag {
+    color: var(--texto-secundario);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 12px;
+    background: var(--badge-bg);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--borde-glass);
+}
+
+.hero-content-center h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--texto-principal);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.hero-content-center p {
+    color: var(--texto-cuerpo);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0 auto 24px auto;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.badge-item {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-glass);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================
+   8. SECCIÓN FEATURES / EL PODER DE TU CLÓSET
+   ========================================== */
+.section-poder {
+    padding: 25px 0 40px 0;
+    text-align: center;
+    width: 100%;
+}
+
+.section-poder h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature-card h3 {
+    color: var(--texto-secundario);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--texto-cuerpo);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* ==========================================
+   9. FORMULARIOS Y VALIDACIONES EN TIEMPO REAL
+   ========================================== */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--borde-glass);
+    font-size: 14px;
+    color: var(--texto-principal);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-icon-wrapper input {
+    padding-right: 44px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #64748B;
+    padding: 4px;
+    transition: color 0.2s ease;
+}
+
+.toggle-password-btn:hover {
+    color: var(--texto-secundario);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+/* Estados de Validación Dinámica (Requisito Unidad 3) */
+.form-group input.valido {
+    border-color: var(--color-exito) !important;
+    background-color: #F0FDF4 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+}
+
+.form-group input.invalido,
+.closet-creator-bar input.invalido,
+input.invalido {
+    border-color: var(--color-error) !important;
+    background-color: #FEF2F2 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.20) !important;
+}
+
+.error-msg {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-error);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+.success-msg {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-exito);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--texto-secundario);
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--texto-cuerpo);
+    cursor: pointer;
+}
+
+/* Botones Principales y Secundarios */
+.btn-submit,
+.btn-primary,
+.btn-nav-crear {
+    width: 100%;
+    background: var(--color-primario);
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-submit:hover,
+.btn-primary:hover,
+.btn-nav-crear:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+    opacity: 0.95;
+}
+
+.btn-submit:active,
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-glass);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--texto-secundario);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--texto-cuerpo);
+}
+
+.login-link a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   10. LAYOUT Y COMPONENTES DEL DASHBOARD
+   ========================================== */
+.dashboard-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-layout {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Menú Lateral (Sidebar) */
+.sidebar {
+    width: 270px;
+    background: var(--bg-glass-nav);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-right: 1px solid var(--borde-glass);
+    box-shadow: var(--glass-shadow);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    color: var(--texto-secundario);
+    margin-bottom: 12px;
+    font-weight: 800;
+    padding-left: 10px;
+}
+
+.sidebar h3 {
+    font-size: 11px;
+    color: #64748B;
+    margin: 12px 0 6px 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--texto-principal);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--item-hover);
+    color: var(--texto-secundario);
+    border-left: 3px solid var(--texto-secundario);
+}
+
+/* Área Principal del Dashboard */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 0 0 30px 0;
+}
+
+.dashboard-header {
+    background: var(--bg-glass-nav);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--borde-glass);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.search-input-box {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--borde-glass);
+    padding: 8px 16px;
+    border-radius: 12px;
+    width: 340px;
+    font-size: 13px;
+    color: var(--texto-principal);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input-box:focus {
+    background: #FFFFFF;
+    border-color: var(--texto-secundario);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.header-user-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.profile-pill {
+    background: var(--bg-glass);
+    border: 1px solid var(--borde-glass);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-principal);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.profile-pill:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--texto-secundario);
+}
+
+/* Cuadrícula del Dashboard */
+.dashboard-grid {
+    padding: 25px 30px;
+    display: grid;
+    grid-template-columns: 2.1fr 1.1fr;
+    gap: 25px;
+}
+
+.card-box {
+    margin-bottom: 25px;
+    padding: 24px;
+}
+
+.card-box h4 {
+    color: var(--texto-secundario);
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ==========================================
+   11. MÓDULOS INTERACTIVOS (MANIPULACIÓN DOM)
+   ========================================== */
+
+/* Gestor del Clóset: Formulario Dinámico */
+.closet-creator-bar {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr auto;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+
+.closet-creator-bar input,
+.closet-creator-bar select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-glass);
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--texto-principal);
+    font-size: 13px;
+    outline: none;
+}
+
+.closet-creator-bar input:focus,
+.closet-creator-bar select:focus {
+    border-color: var(--texto-secundario);
+    background: #FFFFFF;
+}
+
+.btn-agregar {
+    background: var(--color-primario);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn-agregar:hover {
+    transform: translateY(-2px);
+}
+
+/* Filtros de Categorías */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-filtro {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--borde-glass);
+    color: var(--texto-cuerpo);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.active {
+    background: var(--texto-secundario);
+    color: #FFFFFF;
+    border-color: var(--texto-secundario);
+}
+
+/* Lista Dinámica de Prendas */
+.lista-prendas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.item-prenda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-glass);
+    font-size: 13px;
+    color: var(--texto-principal);
+    animation: fadeIn 0.3s ease;
+    transition: all 0.2s ease;
+}
+
+.item-prenda:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(4px);
+}
+
+.item-prenda-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--badge-bg);
+    color: var(--texto-secundario);
+}
+
+.btn-eliminar-prenda {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar-prenda:hover {
+    color: var(--color-error);
+    background: #FEE2E2;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px;
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+/* Propuesta de Outfit & Foto */
+.outfit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.photo-box {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed var(--borde-glass);
+    min-height: 190px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    color: var(--texto-cuerpo);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-box:hover {
+    border-color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.outfit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-action {
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-like {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #065F46;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btn-like.btn-liked {
+    background-color: #10B981;
+    color: #FFFFFF;
+}
+
+.btn-next {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: var(--texto-principal);
+    border-color: var(--borde-glass);
+}
+
+.btn-next:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: var(--texto-secundario);
+}
+
+.btn-regenerate {
+    background-color: rgba(212, 175, 55, 0.12);
+    color: var(--texto-secundario);
+    border-color: rgba(212, 175, 55, 0.45);
+}
+
+.btn-regenerate:hover {
+    background-color: var(--texto-secundario);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+}
+
+[data-theme="rosa"] .btn-regenerate {
+    background-color: rgba(231, 143, 166, 0.16);
+    border-color: rgba(231, 143, 166, 0.5);
+    color: #9D174D;
+}
+
+[data-theme="rosa"] .btn-regenerate:hover {
+    background-color: var(--texto-secundario);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(231, 143, 166, 0.3);
+}
+
+.toast-probador {
+    margin-top: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    color: #065F46;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    transition: opacity 0.3s ease;
+    animation: fadeIn 0.25s ease;
+}
+
+[data-theme="rosa"] .toast-probador {
+    background: rgba(231, 143, 166, 0.2);
+    color: #831843;
+    border-color: rgba(231, 143, 166, 0.4);
+}
+
+/* Alertas Laterales Interactivas */
+.alert-box {
+    border-left: 4px solid var(--texto-secundario);
+    cursor: pointer;
+}
+
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-cerrar-alerta {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.btn-cerrar-alerta:hover {
+    color: var(--color-error);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* Outfits Favoritos (Lista dinámica agregada por DOM con Miniaturas - Requisito 4) */
+.lista-favoritos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.item-favorito {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--borde-glass);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    animation: fadeIn 0.3s ease;
+}
+
+.item-favorito:hover {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.fav-miniatura-box {
+    position: relative;
+    width: 60px;
+    height: 110px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+    border: 1.5px solid var(--borde-glass);
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fav-miniatura-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.fav-mini-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.fav-mini-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.fav-info-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fav-btn-probar {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fav-btn-probar:hover {
+    background: #DBEAFE;
+}
+
+/* Tabs del Probador: Auto vs Manual */
+.btn-tab-outfit {
+    background: transparent;
+    color: var(--texto-secundario);
+}
+
+.btn-tab-outfit.active {
+    background: var(--color-primario);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+/* ==========================================
+   12. CLASES DE ESTADO DINÁMICO Y MODALES
+   ========================================== */
+.oculto {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+/* Modal Interactivo de Soporte */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-contenido {
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.soporte-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--texto-cuerpo);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-glass);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px #10B981;
+}
+
+.soporte-chat-container {
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 14px;
+    border: 1px solid var(--borde-glass);
+    padding: 15px;
+    max-height: 240px;
+    min-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.chat-msg {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 85%;
+    animation: fadeIn 0.25s ease;
+}
+
+.chat-msg-bot {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--texto-principal);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    border: 1px solid var(--borde-glass);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.chat-msg-user {
+    background: var(--color-primario);
+    color: #FFFFFF !important;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.chat-time {
+    font-size: 10px;
+    opacity: 0.75;
+    display: block;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.soporte-input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.soporte-input-box input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-glass);
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    outline: none;
+}
+
+.soporte-input-box input:focus {
+    border-color: var(--texto-secundario);
+    background: #FFFFFF;
+}
+
+/* ==========================================
+   PROBADOR VIRTUAL INTELIGENTE (FOTO BASE & CAPAS)
+   ========================================== */
+.probador-virtual-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    min-height: 400px;
+    max-height: 520px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(244, 239, 230, 0.75) 100%);
+    border: 2px solid var(--borde-glass);
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.04), var(--glass-shadow);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+[data-theme="rosa"] .probador-virtual-container {
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(253, 237, 245, 0.75) 100%);
+}
+
+.probador-img-base {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+/* Avatar Base Ilustrado Femenino / Masculino */
+.probador-avatar-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* Escenario interactivo para avatar y prendas superpuestas en SVG */
+.avatar-stage-box {
+    position: relative;
+    display: inline-block;
+    aspect-ratio: 156 / 322;
+    height: 82%;
+    max-height: 322px;
+    width: auto;
+    max-width: 84%;
+}
+
+.avatar-stage-box .probador-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.12));
+    user-select: none;
+    pointer-events: none;
+    display: block;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.avatar-clothes-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* Silueta Gráfica Base de Alta Definición (Compatibilidad) */
+.probador-silueta-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 10px;
+    position: relative;
+}
+
+.probador-silueta-svg {
+    width: auto;
+    height: 82%;
+    max-height: 400px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+    transition: transform 0.3s ease;
+}
+
+.silueta-guia-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(43, 33, 24, 0.88);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--borde-glass);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.3s ease;
+    text-align: center;
+    max-width: 95%;
+}
+
+[data-theme="rosa"] .silueta-guia-badge {
+    background: rgba(51, 26, 36, 0.88);
+    border-color: rgba(216, 82, 124, 0.45);
+}
+
+/* Capas Holográficas Superpuestas de las Prendas del Usuario */
+.garment-overlay-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hud-badge-header {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 90%;
+    background: rgba(0, 0, 0, 0.82);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.garment-pin {
+    position: absolute;
+    z-index: 5;
+    background: rgba(255, 253, 245, 0.95);
+    color: var(--texto-principal);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    border: 1.5px solid var(--texto-secundario);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: fadeIn 0.3s ease;
+    pointer-events: auto;
+    max-width: 44%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.garment-pin span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+[data-theme="rosa"] .garment-pin {
+    background: rgba(255, 248, 251, 0.95);
+}
+
+.garment-pin:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Distribución balanceada en dos columnas laterales sin cruzar el torso */
+.garment-pin-top {
+    top: 22%;
+    left: 3%;
+}
+
+.garment-pin-extra {
+    top: 18%;
+    right: 3%;
+}
+
+.garment-pin-accessory {
+    top: 48%;
+    right: 3%;
+}
+
+.garment-pin-bottom {
+    top: 54%;
+    left: 3%;
+}
+
+.garment-pin-shoes {
+    bottom: 10%;
+    right: 3%;
+}
+
+/* Tarjeta de Fórmula para Registro Inteligente de Prendas y Accesorios */
+.formula-guia-card {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--borde-glass);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+[data-theme="rosa"] .formula-guia-card {
+    background: rgba(255, 248, 252, 0.75);
+    border-color: rgba(216, 82, 124, 0.25);
+}
+
+.formula-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--texto-principal);
+    margin-bottom: 8px;
+}
+
+.formula-display {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.formula-pill {
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px dashed var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.pill-tipo {
+    background: rgba(16, 185, 129, 0.1);
+    color: #047857;
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.pill-corte {
+    background: rgba(59, 130, 246, 0.1);
+    color: #1D4ED8;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.pill-color {
+    background: rgba(212, 175, 55, 0.1);
+    color: #92400E;
+    border-color: rgba(212, 175, 55, 0.4);
+}
+
+.formula-plus {
+    color: var(--texto-secundario);
+    font-weight: 800;
+}
+
+.formula-ejemplos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.formula-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--borde-glass);
+    color: var(--texto-principal);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-family: inherit;
+}
+
+.formula-chip:hover {
+    background: var(--texto-secundario);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.probador-foto-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Modal de Cámara */
+.camera-preview-box {
+    width: 100%;
+    max-height: 340px;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.camera-preview-box video {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.camera-silhouette-guide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   13. FOOTER
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 24px 15px;
+    color: var(--texto-cuerpo);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+/* ==========================================
+   14. DISEÑO RESPONSIVO (GRID & FLEXBOX)
+   ========================================== */
+
+/* Tablets y Pantallas Medianas */
+@media screen and (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section-dual {
+        gap: 20px;
+    }
+
+    .hero-content-center h1 {
+        font-size: 28px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+}
+
+/* Dispositivos Móviles */
+@media screen and (max-width: 768px) {
+    .hero-section-dual {
+        flex-direction: column;
+    }
+
+    .hero-image-side {
+        max-width: 280px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-image-side img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 350px;
+        aspect-ratio: 2 / 3;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .navbar,
+    .header,
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 16px 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-input-box {
+        width: 100%;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--borde-glass);
+    }
+
+    .dashboard-grid {
+        padding: 15px;
+    }
+
+    .closet-creator-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .outfit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .probador-virtual-container {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 3 / 4;
+        max-height: 460px;
+        margin: 0 auto;
+    }
+
+    .probador-img-base {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .probador-silueta-svg {
+        width: 100%;
+        height: 100%;
+        max-height: 430px;
+    }
+
+    .avatar-stage-box {
+        height: 82%;
+        max-height: 322px;
+        width: auto;
+    }
+
+    .avatar-stage-box .probador-avatar-img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .garment-pin {
+        font-size: 10px;
+        padding: 4px 7px;
+        max-width: 44%;
+    }
+
+    .hud-badge-header {
+        font-size: 10px;
+        padding: 4px 10px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Pantallas Extra Pequeñas (Smartphones compactos) */
+@media screen and (max-width: 480px) {
+    .hero-image-side {
+        max-width: 240px;
+    }
+
+    .hero-image-side img {
+        max-height: 300px;
+    }
+
+    .probador-virtual-container {
+        max-width: 290px;
+        max-height: 410px;
+    }
+
+    .garment-pin {
+        font-size: 9px;
+        padding: 3px 6px;
+        max-width: 44%;
+    }
+
+    .hud-badge-header {
+        font-size: 9.5px;
+        padding: 3px 8px;
+    }
+
+    .hero-content-center h1 {
+        font-size: 24px;
+    }
+
+    /* Ocultar círculos decorativos en móviles para mejorar rendimiento */
+    .circulo-sup-der,
+    .circulo-inf-izq,
+    .circulo-med-izq,
+    .circulo-med-der {
+        display: none;
+    }
+}

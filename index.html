@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dorado">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWardrobe AI - Tu Estilista Personal Inteligente</title>
+    <!-- Estilos Modulares -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- Círculos decorativos ambientales simétricos -->
+    <div class="circulo-sup-der"></div>
+    <div class="circulo-inf-izq"></div>
+    <div class="circulo-med-izq"></div>
+    <div class="circulo-med-der"></div>
+
+    <div class="home-container">
+        <!-- Barra de Navegación Principal -->
+        <nav class="navbar">
+            <h2 class="brand-logo">SmartWardrobe AI</h2>
+            <ul class="nav-links">
+                <li id="itemSesionActivaNav" style="display: none;">
+                    <a href="dashboard.html" class="btn-nav-sesion"
+                        style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 7px 15px; border-radius: 20px; font-weight: 700; text-decoration: none; font-size: 13px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);">
+                        🧥 <span id="txtSesionUsuarioNav">Hola Frida</span> • Entrar al Clóset ➔
+                    </a>
+                </li>
+                <li><a href="login.html" class="btn-secondary">Iniciar Sesión</a></li>
+                <li><a href="registro.html" class="btn-nav-crear">Crear Cuenta</a></li>
+                <li>
+                    <select id="themeSelector" class="theme-selector" aria-label="Selector de Tema Visual">
+                        <option value="dorado">✨ Modo Dorado</option>
+                        <option value="rosa">🌸 Modo Rosa</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Sección Hero Dual Responsive (3 Columnas con Flexbox & Animación Flotante @keyframes) -->
+        <section class="hero-section-dual">
+
+            <!-- Columna Izquierda: Clóset Masculino con Animación Flotante -->
+            <div class="hero-image-side floating-animation">
+                <img src="assets/images/hombre.jpg" alt="Smart Wardrobe Hombre"
+                    onerror="this.src='assets/images/closet-hombre.jpeg'">
+            </div>
+
+            <!-- Columna Central: Propuesta de Valor y Contenido Informativo -->
+            <div class="hero-content-center">
+                <span class="hero-subtitle-tag">✨ Tu Estilista Personal Inteligente</span>
+                <h1>Organiza, combina y viste con IA todos los días</h1>
+                <p>Tu asistente inteligente de guardarropa y outfits. Organiza tus prendas, recibe sugerencias
+                    automáticas basadas en el clima y optimiza tu estilo diario de manera inteligente.</p>
+
+                <!-- Insignias Interactivas UI -->
+                <div class="hero-badges">
+                    <div class="badge-item">⚡ <strong>IA en Tiempo Real</strong></div>
+                    <div class="badge-item">🌤️ <strong>Clima Automático</strong></div>
+                    <div class="badge-item">🧥 <strong>Clóset Ilimitado</strong></div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Clóset Femenino con Animación Flotante -->
+            <div class="hero-image-side floating-animation">
+                <img src="assets/images/mujer.jpg" alt="Smart Wardrobe Mujer"
+                    onerror="this.src='assets/images/closet-mujer.jpeg'">
+            </div>
+
+        </section>
+
+        <!-- Sección: El Poder de tu Clóset Inteligente (Grid Dinámico) -->
+        <section class="section-poder">
+            <h2>El Poder de tu Clóset Inteligente</h2>
+            <p class="subtitle">Tecnología y estilo fusionados para simplificar tus mañanas</p>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3 id="clima-titulo">🌤️ Clima en Tiempo Real</h3>
+                    <p id="clima-texto">Sincronización meteorológica automática para sugerirte prendas abrigadoras o
+                        frescas según la temperatura exacta.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>🛍️ Clóset Digitalizado</h3>
+                    <p>Clasifica tus prendas por tipo, color y ocasión. Olvídate de no saber qué ponerte; tu inventario
+                        completo al alcance de un clic.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>🤖 Algoritmo Inteligente</h3>
+                    <p>Basado en lógica y preferencias de estilo personal para recomendar combinaciones armónicas en
+                        segundos.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Pie de Página -->
+        <footer>
+            © 2026 SmartWardrobe AI • Frida Citlali Vega Suaste
+        </footer>
+    </div>
+
+    <!-- Scripts Externos Modulares enlazados antes del cierre del body -->
+    <script src="js/tema.js"></script>
+    <script src="js/clima.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
